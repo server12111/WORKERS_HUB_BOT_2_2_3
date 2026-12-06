@@ -67,13 +67,13 @@ async def home(m,uid,edit=False):
 @dp.message(Command('start'), F.from_user)
 async def start(m):
  log.info('Received /start')
- await home(m, m.from_user.id)
  if setting('ui_banner','1')=='1':
   try:
    banner = config.BANNER_PATH if config.BANNER_PATH.is_file() else config.DEFAULT_BANNER_PATH
    if banner.is_file():
     await asyncio.wait_for(m.answer_photo(FSInputFile(banner)), timeout=15)
   except Exception as exc: log.warning('Optional banner failed: %s',type(exc).__name__)
+ await home(m, m.from_user.id)
  log.info('/start completed')
 @dp.message(Command('admin'), F.from_user)
 async def admin(m):
