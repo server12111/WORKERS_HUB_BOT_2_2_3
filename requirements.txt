@@ -1,0 +1,4 @@
+# aiogram 3.34.0 fails to import on Python 3.11.0.
+aiogram==3.30.0
+aiohttp>=3.9,<4
+python-dotenv>=1,<2

@@ -1,0 +1,15 @@
+WORKERS HUB 2.2.3 — запуск и диагностика
+
+Команда запуска на хостинге: python -u main.py
+В логах появятся путь к базе данных, Telegram connected и POLLING STARTED.
+После /start появятся Received /start и /start completed.
+
+• Ошибка конфигурации — проверьте BOT_TOKEN, ADMIN_IDS и CHANNEL в .env
+  или одноимённых переменных хостинга.
+• TelegramUnauthorizedError — проверьте токен Telegram.
+• TelegramConflictError — остановите другой экземпляр с тем же токеном.
+• TelegramNetworkError или TimeoutError — проверьте доступ к api.telegram.org.
+• Ошибка проверки подписки — проверьте CHANNEL и права бота в канале.
+• Ошибка открытия БД — проверьте, что DATA_DIR подключена и доступна для записи.
+
+Порядок первого запуска и переноса существующей базы описан в README.txt.
